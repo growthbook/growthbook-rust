@@ -1,3 +1,5 @@
+#![cfg(feature = "client")]
+
 use growthbook_rust::client::GrowthBookClientBuilder;
 use growthbook_rust::client::GrowthBookClientTrait;
 use growthbook_rust::model_public::{GrowthBookAttribute, GrowthBookAttributeValue};

@@ -77,6 +77,46 @@ if client.is_on("my-feature", Some(user_attrs)) {
 }
 ```
 
+## Evaluator Only
+
+The `client` feature is on by default. It adds `GrowthBookClient`, which fetches, caches and refreshes the features over HTTP, and it pulls in Tokio, reqwest and the decryption crates. If your application fetches the features payload itself, build only the evaluator:
+
+```toml
+[dependencies]
+growthbook-rust = { version = "0.4", default-features = false }
+```
+
+`growthbook::GrowthBook` then evaluates the features from the JSON payload you pass in. Encrypted payloads are not decrypted without the client, and the `tracing` feature implies `client`.
+
+```rust
+use std::collections::HashMap;
+
+use growthbook_rust::dto::GrowthBookResponse;
+use growthbook_rust::growthbook::GrowthBook;
+use growthbook_rust::model_public::SavedGroup;
+
+// `body` is the features JSON your application fetched
+let response: GrowthBookResponse = serde_json::from_str(&body)?;
+let saved_groups: HashMap<String, SavedGroup> = response
+    .saved_groups
+    .as_ref()
+    .and_then(|groups| groups.as_object())
+    .map(|groups| groups.iter().map(|(id, group)| (id.clone(), SavedGroup::from(group))).collect())
+    .unwrap_or_default();
+
+let growthbook = GrowthBook {
+    forced_variations: response.forced_variations,
+    features: response.features.unwrap_or_default(),
+    attributes: None,
+    sticky_bucket_service: None,
+    saved_groups,
+};
+
+if growthbook.check("my-feature", &None).on {
+    // ...
+}
+```
+
 ## Tracking Callbacks
 
 You can subscribe to events for tracking and analytics.

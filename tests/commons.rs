@@ -1,3 +1,5 @@
+#![cfg(feature = "client")]
+
 use std::net::{SocketAddr, TcpListener};
 
 use growthbook_rust::client::GrowthBookClient;

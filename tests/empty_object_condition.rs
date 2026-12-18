@@ -1,3 +1,5 @@
+#![cfg(feature = "client")]
+
 use growthbook_rust::client::{GrowthBookClientBuilder, GrowthBookClientTrait};
 use growthbook_rust::model_public::GrowthBookAttribute;
 use serde_json::json;

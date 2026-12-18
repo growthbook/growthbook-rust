@@ -1,3 +1,5 @@
+#![cfg(feature = "client")]
+
 //! Runs the savedGroupReferencesV2 suites from sdk-js at
 //! growthbook/growthbook commit 023c21040b8878650f0e2cf0eb7ca44ed4b6d2f1,
 //! plus regressions for malformed payloads and recursive evaluation.

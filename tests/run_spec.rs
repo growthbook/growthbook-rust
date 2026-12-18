@@ -1,3 +1,5 @@
+#![cfg(feature = "client")]
+
 //! Runs the corpus's top-level `run` section. Rust has no inline experiment
 //! API, so each experiment is evaluated as the only rule of a feature whose
 //! default is the control value.
