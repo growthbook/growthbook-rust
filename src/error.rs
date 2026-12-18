@@ -4,6 +4,7 @@ use std::fmt::{Display, Formatter};
 use std::num::ParseIntError;
 
 use chrono::OutOfRangeError;
+#[cfg(feature = "client")]
 use reqwest::Response;
 
 #[derive(Debug)]
@@ -59,6 +60,7 @@ impl From<Box<dyn Error>> for GrowthbookError {
     }
 }
 
+#[cfg(feature = "client")]
 impl From<reqwest_middleware::Error> for GrowthbookError {
     fn from(error: reqwest_middleware::Error) -> Self {
         Self {
@@ -68,6 +70,7 @@ impl From<reqwest_middleware::Error> for GrowthbookError {
     }
 }
 
+#[cfg(feature = "client")]
 impl From<reqwest::Error> for GrowthbookError {
     fn from(error: reqwest::Error) -> Self {
         Self {
@@ -113,6 +116,7 @@ impl From<OutOfRangeError> for GrowthbookError {
     }
 }
 
+#[cfg(feature = "client")]
 impl From<Response> for GrowthbookError {
     /// Never reads the body (`From` can't be async), so it can't leak it.
     fn from(response: Response) -> Self {

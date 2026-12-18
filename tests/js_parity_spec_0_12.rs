@@ -1,3 +1,5 @@
+#![cfg(feature = "client")]
+
 //! Spec 0.12.0 behaviour that the shared cases don't cover.
 
 use std::sync::Arc;

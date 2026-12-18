@@ -1,3 +1,5 @@
+#![cfg(feature = "client")]
+
 use serde::Deserialize;
 
 mod commons;
